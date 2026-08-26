@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توحید نجفی | طراحی سایت و توسعه نرم‌افزار ویندوز</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4a853;
+            --gold-light: #e8c882;
+            --gold-muted: #b8945a;
+            --charcoal: #0a0a0a;
+            --charcoal-light: #1a1a1a;
+            --charcoal-medium: #252525;
+            --off-white: #f5f5f3;
+            --gray-100: #e8e8e6;
+            --gray-200: #d1d1cf;
+            --gray-400: #8a8a88;
+            --gray-500: #6b6b69;
+            --gray-600: #4a4a48;
+            
+            --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--charcoal);
+            color: var(--off-white);
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--charcoal);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-muted);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--gray-400);
+            max-width: 600px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 4rem;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--off-white);
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            color: var(--gray-400);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s var(--ease-out-quart);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s var(--ease-out-quart);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--off-white);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.4rem;
+            background: transparent;
+            border: 1px solid rgba(212, 168, 83, 0.4);
+            border-radius: 100px;
+            color: var(--gold);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quart);
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.3);
+        }
+
+        .home {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            background: radial-gradient(circle at 20% 30%, rgba(212, 168, 83, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(212, 168, 83, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 20;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            padding: 0.4rem 1.2rem;
+            background: rgba(212, 168, 83, 0.1);
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            border-radius: 100px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-line {
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--gray-400);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            background: var(--gold);
+            border: none;
+            border-radius: 100px;
+            color: var(--charcoal);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quart);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 168, 83, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            background: transparent;
+            border: 1px solid var(--gray-600);
+            border-radius: 100px;
+            color: var(--off-white);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-quart);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--off-white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .about {
+            padding: 6rem 4rem;
+            background: var(--charcoal-light);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .about-content {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-text {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 3rem;
+        }
+
+        .lead-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--off-white);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .body-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--gray-400);
+            margin-bottom: 2.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1rem;
+            padding: 1.8rem;
+            transition: all 0.3s var(--ease-out-quart);
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            background: rgba(212, 168, 83, 0.03);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-desc {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+        }
+
+        .gallery {
+            padding: 8rem 4rem;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-header .section-description {
+            margin: 0 auto;
+        }
+
+        .gallery-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-card {
+            position: relative;
+            height: 380px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            transition: all 0.4s var(--ease-out-quart);
+        }
+
+        .gallery-card:hover .card-inner {
+            transform: translateY(-8px);
+            border-color: rgba(212, 168, 83, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(145deg, rgba(37, 37, 37, 0.8) 0%, rgba(26, 26, 26, 0.9) 100%);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 168, 83, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover .card-icon {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
+        .card-body {
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--off-white);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold);
+            background: rgba(212, 168, 83, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+        }
+
+        .contact {
+            padding: 8rem 4rem;
+            background: var(--charcoal-light);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 1.8rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            border-color: var(--gold);
+            transform: translateX(-5px);
+            background: rgba(212, 168, 83, 0.05);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 168, 83, 0.1);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            margin-bottom: 0.2rem;
+        }
+
+        .info-text p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--off-white);
+            direction: ltr;
+            text-align: right;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--off-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            color: var(--off-white);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: all 0.3s var(--ease-out-quart);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--gray-600);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(212, 168, 83, 0.05);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-primary.full-width {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 20;
+            padding: 3rem 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--charcoal);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--gray-400);
+            font-size: 0.9rem;
+            transition: color 0.3s var(--ease-out-quart);
+        }
+
+        .footer-links a:hover {
+            color: var(--off-white);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out-quart);
+        }
+
+        .social-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 168, 83, 0.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+        }
+
+        .reveal.in-view {
+            animation: fadeSlideUp 0.8s var(--ease-out-expo) forwards;
+        }
+
+        .reveal.in-view.animation-delay-100 { animation-delay: 0.1s; }
+        .reveal.in-view.animation-delay-200 { animation-delay: 0.2s; }
+        .reveal.in-view.animation-delay-300 { animation-delay: 0.3s; }
+        .reveal.in-view.animation-delay-400 { animation-delay: 0.4s; }
+
+        @media (max-width: 1024px) {
+            .header {
+                padding: 1.25rem 2rem;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .home,
+            .about,
+            .gallery,
+            .contact {
+                padding: 6rem 2rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .home,
+            .about,
+            .gallery,
+            .contact {
+                padding: 5rem 1.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-code"></i>
+            </span>
+            <span class="logo-text">توحید نجفی</span>
+        </a>
+        <nav class="nav">
+            <a href="#home" class="nav-link active">خانه</a>
+            <a href="#about" class="nav-link">درباره من</a>
+            <a href="#gallery" class="nav-link">نمونه کارها</a>
+            <a href="#contact" class="nav-link">تماس با من</a>
+        </nav>
+        <a href="#contact" class="cta-button">
+            <span>ثبت سفارش</span>
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="home" id="home">
+        <div class="hero-content">
+            <span class="hero-label reveal">طراحی سایت و نرم‌افزار تخصصی</span>
+            <h1 class="hero-title reveal animation-delay-100">
+                <span class="title-line">خلق نرم‌افزارهای</span>
+                <span class="title-line gold-text">مدرن و کاربردی</span>
+                <span class="title-line">برای کسب‌وکار شما</span>
+            </h1>
+            <p class="hero-description reveal animation-delay-200">
+                توسعه نرم‌افزارهای تخصصی ویندوز و طراحی وب‌سایت‌های مدرن و هوشمند مطابق با نیازهای اختصاصی شما. ایده‌های شما را به نرم‌افزارهای قدرتمند تبدیل می‌کنیم.
+            </p>
+            <div class="hero-buttons reveal animation-delay-300">
+                <a href="#gallery" class="btn-primary">
+                    <span>مشاهده نمونه کارها</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <a href="tel:09307470285" class="btn-secondary">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>مشاوره رایگان</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Services Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-header">
+                <span class="section-label reveal">خدمات و مهارت‌ها</span>
+                <h2 class="section-title reveal animation-delay-100">
+                    توسعه سیستم‌های <span class="gold-text">هوشمند و اختصاصی</span>
+                </h2>
+            </div>
+            <div class="about-text reveal animation-delay-200">
+                <p class="lead-text">
+                    من توحید نجفی هستم؛ برنامه‌نویس و توسعه‌دهنده نرم‌افزارهای ویندوزی و وب‌سایت‌های سفارشی.
+                </p>
+                <p class="body-text">
+                    تمرکز اصلی من ارائه راهکارهای نرم‌افزاری کاملاً شخصی‌سازی شده برای مدارس، فروشگاه‌ها، مراکز فرهنگی، سینماها و کسب‌وکارهای گوناگون است. هدف من ساده‌سازی فرآیندهای پیچیده کاری و افزایش بهره‌وری شماست.
+                </p>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fa-brands fa-windows service-icon"></i>
+                        <h3 class="service-title">نرم‌افزار ویندوز</h3>
+                        <p class="service-desc">توسعه نرم‌افزارهای دسکتاپ مدیریت فروش، سیستم‌های اداری و آموزشی با کاربری آسان.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-globe service-icon"></i>
+                        <h3 class="service-title">طراحی وب‌سایت</h3>
+                        <p class="service-desc">طراحی و اجرای پروژه‌های وب مدرن، آنلاین، واکنش‌گرا و بهینه برای سازمان‌ها و مجموعه‌ها.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-sliders service-icon"></i>
+                        <h3 class="service-title">سیستم‌های سفارشی</h3>
+                        <p class="service-desc">طراحی و برنامه‌نویسی هرگونه نرم‌افزار کاربردی بر اساس نیاز و سفارش اختصاصی شما.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-header">
+            <span class="section-label reveal">پروژه‌های انجام شده</span>
+            <h2 class="section-title reveal animation-delay-100">
+                نمونه کارهای <span class="gold-text">برجسته</span>
+            </h2>
+            <p class="section-description reveal animation-delay-200">
+                برخی از آخرین پروژه‌ها و نرم‌افزارهای توسعه داده شده
+            </p>
+        </div>
+        <div class="gallery-content">
+            <!-- Project 1 -->
+            <div class="gallery-card reveal animation-delay-100">
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">نرم‌افزار مدیریت فروشگاه و سوپرمارکت</h3>
+                        <p class="card-subtitle">سیستم جامع انبارداری، صدور فاکتور سریع، مدیریت حساب‌ها و گزارش‌گیری پیشرفته فروش.</p>
+                    </div>
+                    <span class="card-tag">نرم‌افزار ویندوز</span>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="gallery-card reveal animation-delay-200">
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">نرم‌افزار ثبت حضور و غیاب مدرسه</h3>
+                        <p class="card-subtitle">اتوماسیون هوشمند حضور و غیاب دانش‌آموزان با گزارش‌دهی دقیق و قابلیت اتصال به سامانه پیامکی.</p>
+                    </div>
+                    <span class="card-tag">نرم‌افزار ویندوز / آموزشی</span>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="gallery-card reveal animation-delay-300">
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">نرم‌افزار ساخت و طراحی آسان بلیت انبوه</h3>
+                        <p class="card-subtitle">سیستم تولید و چاپ انبوه بلیت‌های اختصاصی برای سینماها، همایش‌ها و اکران‌های فیلم.</p>
+                    </div>
+                    <span class="card-tag">نرم‌افزار ویندوز</span>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="gallery-card reveal animation-delay-100">
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">نرم‌افزار دفتر هوشمند معلمان</h3>
+                        <p class="card-subtitle">دستیار دیجیتال معلمان برای ثبت نمرات، ارزیابی کیفی، برنامه‌ریزی دروس و مدیریت کلاسی.</p>
+                    </div>
+                    <span class="card-tag">نرم‌افزار ویندوز / آموزشی</span>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="gallery-card reveal animation-delay-200">
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">وب‌سایت قرارگاه فرهنگی 313 رودان</h3>
+                        <p class="card-subtitle">طراحی و پیاده‌سازی سامانه و پایگاه اطلاع‌رسانی آنلاین قرارگاه فرهنگی ۳۱۳ شهرستان رودان.</p>
+                    </div>
+                    <span class="card-tag">طراحی وب‌سایت</span>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="gallery-card reveal animation-delay-300">
+                <div class="card-inner">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">پروژه‌های سفارشی و اختصاصی</h3>
+                        <p class="card-subtitle">طراحی و برنامه‌نویسی انواع نرم‌افزارها و وب‌سایت‌ها بنا به سفارش و نیاز دقیق شما.</p>
+                    </div>
+                    <span class="card-tag">سفارش اختصاصی</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info reveal animation-delay-100">
+                <span class="section-label">ارتباط با من</span>
+                <h2 class="section-title">جهت ثبت سفارش و <span class="gold-text">مشاوره رایگان</span></h2>
+                <p style="color: var(--gray-400); margin-bottom: 2rem;">
+                    برای مشاوره، ثبت سفارش ساخت نرم‌افزار یا طراحی وب‌سایت می‌توانید از طریق راه‌های ارتباطی زیر با من در تماس باشید:
+                </p>
+
+                <a href="tel:09307470285" class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>شماره تماس و مشاوره</h4>
+                        <p>09307470285</p>
+                    </div>
+                </a>
+
+                <a href="https://rubika.ir/Toohid1390" target="_blank" class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>آیدی روبیکا</h4>
+                        <p>@Toohid1390</p>
+                    </div>
+                </a>
+
+                <a href="https://instagram.com/Toohidnajafi1390" target="_blank" class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>اینستاگرام</h4>
+                        <p>@Toohidnajafi1390</p>
+                    </div>
+                </a>
+
+                <a href="mailto:mhrad1782@gmail.com" class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>پست الکترونیک</h4>
+                        <p>mhrad1782@gmail.com</p>
+                    </div>
+                </a>
+            </div>
+
+            <form class="contact-form reveal animation-delay-200">
+                <div class="form-group">
+                    <label for="name">نام و نام خانوادگی</label>
+                    <input type="text" id="name" placeholder="نام شما..." required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">شماره تماس</label>
+                    <input type="text" id="phone" placeholder="09123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">توضیحات پروژه / پیام</label>
+                    <textarea id="message" placeholder="توضیح مختصری از نرم‌افزار یا وب‌سایت درخواستی..." rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">
+                    <span>ارسال پیام و درخواست مشاوره</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </span>
+                    <span class="logo-text">توحید نجفی</span>
+                </a>
+                <p class="footer-tagline">طراحی و توسعه نرم‌افزار و وب‌سایت‌های مدرن</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">خانه</a>
+                <a href="#about">درباره من</a>
+                <a href="#gallery">نمونه کارها</a>
+                <a href="#contact">تماس با من</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://rubika.ir/Toohid1390" target="_blank" class="social-link" aria-label="Rubika">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </a>
+                <a href="https://instagram.com/Toohidnajafi1390" target="_blank" class="social-link" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="mailto:mhrad1782@gmail.com" class="social-link" aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ۱۴۰۴ توحید نجفی - تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal elements on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Active navigation link tracking
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Contact form handling simulation
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<span>در حال ارسال...</span>';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<span>پیام شما با موفقیت ارسال شد!</span>';
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        contactForm.reset();
+                    }, 2500);
+                }, 1200);
+            });
+        }
+    </script>
+</body>
+
+</html>
